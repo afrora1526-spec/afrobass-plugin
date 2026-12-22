@@ -1,0 +1,36 @@
+name: Build AfroBass macOS
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build-macos:
+    runs-on: macos-13
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure CMake (macOS Intel x86_64 - compatible with 2013 Mac)
+        run: |
+          cmake -B build \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_OSX_ARCHITECTURES="x86_64" \
+            -DCMAKE_OSX_DEPLOYMENT_TARGET="10.13"
+
+      - name: Build AfroBass (AU, VST3, Standalone)
+        run: cmake --build build --config Release -j$(sysctl -n hw.ncpu)
+
+      - name: Package plugins
+        run: |
+          mkdir -p dist
+          cp -R build/AfroBass_artefacts/Release/AU/AfroBass.component dist/
+          cp -R build/AfroBass_artefacts/Release/VST3/AfroBass.vst3 dist/
+          cp -R build/AfroBass_artefacts/Release/Standalone/AfroBass.app dist/
+
+      - name: Upload macOS Intel plugins
+        uses: actions/upload-artifact@v4
+        with:
+          name: AfroBass-macOS-Intel
+          path: dist/
