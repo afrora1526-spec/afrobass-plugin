@@ -114,7 +114,7 @@ void AfroBassAudioProcessorEditor::setupKnob (size_t index, const juce::String& 
     k.titleLabel.setText (title, juce::dontSendNotification);
     k.titleLabel.setJustificationType (juce::Justification::centred);
     k.titleLabel.setColour (juce::Label::textColourId, kTextSecondary);
-    k.titleLabel.setFont (juce::FontOptions (12.0f, juce::Font::bold));
+    k.titleLabel.setFont (juce::Font (12.0f, juce::Font::bold));
     addAndMakeVisible (k.titleLabel);
 
     k.attachment = std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment> (
@@ -136,11 +136,11 @@ void AfroBassAudioProcessorEditor::paint (juce::Graphics& g)
     g.fillRoundedRectangle (20.0f, 15.0f, 8.0f, 28.0f, 3.0f);
 
     g.setColour (kTextPrimary);
-    g.setFont (juce::FontOptions (20.0f, juce::Font::bold));
+    g.setFont (juce::Font (20.0f, juce::Font::bold));
     g.drawText ("AFROBASS", 36, 13, 160, 22, juce::Justification::centredLeft);
 
     g.setColour (kTextSecondary);
-    g.setFont (juce::FontOptions (11.5f));
+    g.setFont (juce::Font (11.5f));
     g.drawText ("KUDURO / AFROHOUSE / LOG DRUM SYNTH", 36, 33, 280, 16, juce::Justification::centredLeft);
 
     // Grid panel frame

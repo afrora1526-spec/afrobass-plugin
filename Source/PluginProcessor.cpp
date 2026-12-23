@@ -25,44 +25,36 @@ juce::AudioProcessorValueTreeState::ParameterLayout AfroBassAudioProcessor::crea
     std::vector<std::unique_ptr<juce::RangedAudioParameter>> params;
 
     params.push_back (std::make_unique<juce::AudioParameterFloat> (
-        juce::ParameterID { PARAM_SUB, 1 }, "Sub",
-        juce::NormalisableRange<float> (0.0f, 100.0f, 0.1f), 75.0f,
-        juce::AudioParameterFloatAttributes().withLabel ("%")));
+        PARAM_SUB, "Sub",
+        juce::NormalisableRange<float> (0.0f, 100.0f, 0.1f), 75.0f, "%"));
 
     params.push_back (std::make_unique<juce::AudioParameterFloat> (
-        juce::ParameterID { PARAM_PUNCH, 1 }, "Punch",
-        juce::NormalisableRange<float> (0.0f, 100.0f, 0.1f), 65.0f,
-        juce::AudioParameterFloatAttributes().withLabel ("%")));
+        PARAM_PUNCH, "Punch",
+        juce::NormalisableRange<float> (0.0f, 100.0f, 0.1f), 65.0f, "%"));
 
     params.push_back (std::make_unique<juce::AudioParameterFloat> (
-        juce::ParameterID { PARAM_FM_GRIT, 1 }, "FM Grit",
-        juce::NormalisableRange<float> (0.0f, 100.0f, 0.1f), 42.0f,
-        juce::AudioParameterFloatAttributes().withLabel ("%")));
+        PARAM_FM_GRIT, "FM Grit",
+        juce::NormalisableRange<float> (0.0f, 100.0f, 0.1f), 42.0f, "%"));
 
     params.push_back (std::make_unique<juce::AudioParameterFloat> (
-        juce::ParameterID { PARAM_CUTOFF, 1 }, "Cutoff",
-        juce::NormalisableRange<float> (60.0f, 12000.0f, 1.0f, 0.35f), 1400.0f,
-        juce::AudioParameterFloatAttributes().withLabel ("Hz")));
+        PARAM_CUTOFF, "Cutoff",
+        juce::NormalisableRange<float> (60.0f, 12000.0f, 1.0f, 0.35f), 1400.0f, "Hz"));
 
     params.push_back (std::make_unique<juce::AudioParameterFloat> (
-        juce::ParameterID { PARAM_RESONANCE, 1 }, "Resonance",
-        juce::NormalisableRange<float> (0.0f, 90.0f, 0.1f), 20.0f,
-        juce::AudioParameterFloatAttributes().withLabel ("%")));
+        PARAM_RESONANCE, "Resonance",
+        juce::NormalisableRange<float> (0.0f, 90.0f, 0.1f), 20.0f, "%"));
 
     params.push_back (std::make_unique<juce::AudioParameterFloat> (
-        juce::ParameterID { PARAM_DECAY, 1 }, "Decay",
-        juce::NormalisableRange<float> (60.0f, 2500.0f, 1.0f, 0.45f), 480.0f,
-        juce::AudioParameterFloatAttributes().withLabel ("ms")));
+        PARAM_DECAY, "Decay",
+        juce::NormalisableRange<float> (60.0f, 2500.0f, 1.0f, 0.45f), 480.0f, "ms"));
 
     params.push_back (std::make_unique<juce::AudioParameterFloat> (
-        juce::ParameterID { PARAM_DRIVE, 1 }, "Drive",
-        juce::NormalisableRange<float> (0.0f, 100.0f, 0.1f), 30.0f,
-        juce::AudioParameterFloatAttributes().withLabel ("%")));
+        PARAM_DRIVE, "Drive",
+        juce::NormalisableRange<float> (0.0f, 100.0f, 0.1f), 30.0f, "%"));
 
     params.push_back (std::make_unique<juce::AudioParameterFloat> (
-        juce::ParameterID { PARAM_GLIDE, 1 }, "Glide",
-        juce::NormalisableRange<float> (0.0f, 300.0f, 1.0f, 0.6f), 25.0f,
-        juce::AudioParameterFloatAttributes().withLabel ("ms")));
+        PARAM_GLIDE, "Glide",
+        juce::NormalisableRange<float> (0.0f, 300.0f, 1.0f, 0.6f), 25.0f, "ms"));
 
     return { params.begin(), params.end() };
 }
